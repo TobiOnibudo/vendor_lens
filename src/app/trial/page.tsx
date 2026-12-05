@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Building2, CalendarClock, CheckCircle2, Plus, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, Building2, CalendarClock, CheckCircle2, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
@@ -58,9 +58,9 @@ export default function TrialPage() {
     <div className="min-h-screen bg-slate-50 text-slate-900">
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
-          <Link href="/" className="flex items-center gap-2.5 font-semibold tracking-tight">
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-900 text-sm text-white">VL</span>
-            VendorLens
+          <Link href="/" className="flex items-center gap-2.5">
+            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-blue-500 to-violet-600 text-sm font-bold text-white">VL</span>
+            <span className="text-lg font-semibold tracking-tight text-slate-900">VendorLens</span>
           </Link>
           <Link href="/login" className="text-sm font-medium text-slate-600 hover:text-slate-900">Sign in <span aria-hidden="true">→</span></Link>
         </div>
@@ -69,7 +69,7 @@ export default function TrialPage() {
         <Link href="/" className="inline-flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-slate-900"><ArrowLeft className="h-4 w-4" /> Back to home</Link>
         <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
-            <p className="mb-3 inline-flex items-center gap-2 rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700"><Sparkles className="h-3.5 w-3.5" /> Interactive demo</p>
+            <p className="mb-3 text-sm font-medium tracking-wide text-slate-500">Interactive demo</p>
             <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">A clearer view of your vendors.</h1>
             <p className="mt-3 max-w-2xl leading-relaxed text-slate-500">Explore a sample workspace and add one vendor to see how your spend comes together. No account needed.</p>
           </div>

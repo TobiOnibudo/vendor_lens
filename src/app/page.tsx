@@ -6,7 +6,6 @@ import {
   Copy,
   ArrowRight,
   Upload,
-  Eye,
   Bell,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -87,10 +86,9 @@ export default function LandingPage() {
       {/* Hero */}
       <section className="h-screen flex items-center justify-center px-6">
         <div className="max-w-4xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 bg-blue-50 text-blue-700 rounded-full px-4 py-1.5 text-sm font-medium mb-6">
-            <Eye className="h-4 w-4" />
-            AI-Powered Vendor Intelligence
-          </div>
+          <p className="mb-5 text-sm font-medium tracking-wide text-slate-500">
+            Vendor intelligence
+          </p>
           <h1 className="text-5xl md:text-6xl font-bold text-slate-900 tracking-tight leading-[1.1] mb-6">
             Know your vendors.
             <br />
