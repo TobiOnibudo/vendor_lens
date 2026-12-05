@@ -1,9 +1,12 @@
 import { NextResponse } from "next/server";
-import { createServiceClient } from "@/lib/supabase/server";
+import { createServiceClient, createServerSupabaseClient } from "@/lib/supabase/server";
 import { detectDuplicateTools } from "@/lib/ai";
 
 export async function POST() {
   try {
+    const auth = await createServerSupabaseClient();
+    const { data: { user } } = await auth.auth.getUser();
+    if (!user || user.is_anonymous) return NextResponse.json({ error: "Sign in required" }, { status: 401 });
     const supabase = await createServiceClient();
 
     const { data: vendors, error: vendorError } = await supabase

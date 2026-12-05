@@ -26,6 +26,7 @@ export async function POST(request: NextRequest) {
     // Resolve the authenticated user who is performing the upload
     const authClient = await createServerSupabaseClient();
     const { data: { user } } = await authClient.auth.getUser();
+    if (!user || user.is_anonymous) return NextResponse.json({ error: "Sign in required" }, { status: 401 });
     let uploaderId: string | null = null;
     let uploaderName: string | null = null;
     if (user) {

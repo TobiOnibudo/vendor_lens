@@ -40,6 +40,8 @@ update profiles set role = 'admin' where email = 'you@company.com';
 
 **Try it:** upload `sample-data/vendors.csv` and a PDF from `sample-data/`. If search misses existing data, run `npm run backfill:knowledge`.
 
+The public `/trial` demo uses fictional data and permits two AI questions per browser session. Apply `supabase/migrations/20261205000000_trial_ai_limits.sql` before enabling it; the endpoint fails closed if the migration is missing. Guest questions are capped at 400 characters, answers at 256 tokens, and all guest sessions share a limit of 100 requests per UTC day. The browser cookie is not a unique-person identifier, so clearing it creates a new session; the daily cap limits aggregate guest usage. Trial data is not transferred to a registered account.
+
 ---
 
 ## Environment

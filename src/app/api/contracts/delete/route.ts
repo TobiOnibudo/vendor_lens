@@ -1,8 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createServiceClient } from "@/lib/supabase/server";
+import { createServiceClient, createServerSupabaseClient } from "@/lib/supabase/server";
 
 export async function DELETE(request: NextRequest) {
   try {
+    const auth = await createServerSupabaseClient();
+    const { data: { user } } = await auth.auth.getUser();
+    if (!user || user.is_anonymous) return NextResponse.json({ error: "Sign in required" }, { status: 401 });
     const { contractId } = await request.json();
 
     if (!contractId) {

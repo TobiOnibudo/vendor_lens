@@ -77,8 +77,8 @@ export default function LandingPage() {
             <Link href="/login">
               <Button variant="ghost">Sign In</Button>
             </Link>
-            <Link href="/login">
-              <Button>Get Started</Button>
+            <Link href="/trial">
+              <Button>Try the demo</Button>
             </Link>
           </div>
         </div>
@@ -103,9 +103,9 @@ export default function LandingPage() {
             place and uses AI to surface what actually matters before it&apos;s too late.
           </p>
           <div className="flex items-center justify-center gap-4">
-            <Link href="/login">
+            <Link href="/trial">
               <Button size="lg" className="text-base px-8">
-                Get Started <ArrowRight className="h-4 w-4 ml-1" />
+                Try the demo <ArrowRight className="h-4 w-4 ml-1" />
               </Button>
             </Link>
             <Link href="#how-it-works">
@@ -186,9 +186,9 @@ export default function LandingPage() {
             Add your vendors, upload a contract or two, and see what the AI pulls out.
             No setup fee, no sales call.
           </p>
-          <Link href="/login">
+          <Link href="/trial">
             <Button size="lg" className="text-base px-10 bg-white text-slate-900 hover:bg-slate-100">
-              Open VendorLens <ArrowRight className="h-4 w-4 ml-1" />
+              Try the demo <ArrowRight className="h-4 w-4 ml-1" />
             </Button>
           </Link>
         </div>

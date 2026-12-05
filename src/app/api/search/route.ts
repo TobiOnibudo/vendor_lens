@@ -1,17 +1,20 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createServiceClient } from "@/lib/supabase/server";
+import { createServiceClient, createServerSupabaseClient } from "@/lib/supabase/server";
 import type { ChatTurn } from "@/lib/ai";
 import { runVendorLensAgent } from "@/lib/agent/run";
 
 export async function POST(request: NextRequest) {
   try {
+    const auth = await createServerSupabaseClient();
+    const { data: { user } } = await auth.auth.getUser();
+    if (!user || user.is_anonymous) return NextResponse.json({ error: "Sign in required" }, { status: 401 });
     const body = await request.json();
     const { question, history = [] } = body as {
       question: string;
       history?: ChatTurn[];
     };
 
-    if (!question || typeof question !== "string") {
+    if (!question || typeof question !== "string" || question.length > 2000) {
       return NextResponse.json(
         { error: "Question is required" },
         { status: 400 }
@@ -23,7 +26,7 @@ export async function POST(request: NextRequest) {
           (t) =>
             t &&
             (t.role === "user" || t.role === "assistant") &&
-            typeof t.content === "string"
+            typeof t.content === "string" && t.content.length <= 4000
         )
       : [];
 
