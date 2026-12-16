@@ -9,7 +9,7 @@
     "dev": "next dev -p 5173",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "eslint .",
     "backfill:knowledge": "tsx scripts/backfill-knowledge-chunks.ts",
     "seed:contracts": "tsx scripts/seed-contracts.ts"
   },
@@ -43,6 +43,8 @@
   "devDependencies": {
     "@types/papaparse": "^5.5.2",
     "dotenv": "^17.4.2",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.2",
     "pdfkit": "^0.17.2",
     "tsx": "^4.22.1"
   }
